@@ -2,9 +2,9 @@ const assert=require('node:assert/strict');
 module.exports=async function(browser,origin){
 for(const width of [390,1280]){
 const context=await browser.newContext({viewport:{width,height:900}});try{
-const page=await context.newPage();const errors=[];const writes=[];
+const page=await context.newPage();const errors=[];const writes=[];let backendMode='empty';
 page.on('pageerror',e=>errors.push(e.message));
-await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(!['GET','HEAD'].includes(req.method())){writes.push(req.method());return route.abort();}if(u.origin===origin)return route.continue();if(u.hostname==='cdn.jsdelivr.net')return route.fulfill({contentType:'application/javascript',body:'window.supabase={createClient:()=>({from:()=>({select(){return this},eq(){return this},limit:async()=>({data:[],error:null})})})};'});return route.fulfill({status:200,body:''});});
+await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(!['GET','HEAD'].includes(req.method())){writes.push(req.method());return route.abort();}if(u.origin===origin)return route.continue();if(u.hostname==='cdn.jsdelivr.net')return route.fulfill({contentType:'application/javascript',body:'window.supabase={createClient:()=>({from:()=>({select(){return this},eq(){return this},limit:async()=>('+JSON.stringify(backendMode==='error'?{data:null,error:{message:'offline'}}:backendMode==='invalid'?{data:[{data:{menu:{}}}],error:null}:backendMode==='duplicate'?{data:[{},{}],error:null}:{data:[],error:null})+')})})};'});return route.fulfill({status:200,body:''});});
 await page.goto(origin+'/sateworks/');
 assert.equal(await page.locator('h1').textContent(),'Saté op jouw feest.');
 assert.match(await page.locator('#estimate').textContent(),/350,00/);
@@ -84,6 +84,13 @@ assert.match(params.get('body'),/Test & Co/);
 assert.match(params.get('body'),/Test \+ speciale wensen/);
 assert.match(params.get('body'),/Classic/);
 assert.equal(await page.locator('#sateMailFallback').isVisible(),true);
+for(const mode of ['error','invalid','duplicate']){
+backendMode=mode;await page.goto(origin+'/sateworks/');
+await page.waitForLoadState('load');
+assert.equal(await page.locator('h1').textContent(),'Saté op jouw feest.');
+assert.match(await page.locator('[data-price="menu.broodje"]').textContent(),/6,50/);
+assert.match(await page.locator('#estimate').textContent(),/350,00/);
+}
 assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
 console.log('PASS: Saté Works menu, calculator, validatie, preview en layout '+width+'px');
 }finally{await context.close();}}};
