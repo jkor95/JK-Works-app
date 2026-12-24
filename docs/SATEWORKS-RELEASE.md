@@ -22,3 +22,11 @@ Workflow 51578312685 passed local draft editing, persistent storage and preview.
 3. Confirm menu, catering terms, original product photography and allergens.
 4. Check current main and deployment restore point, reconcile concurrent changes, run full PR checks.
 5. Obtain explicit launch approval before merge or deployment. Remove noindex and add sitemap only at approved launch.
+
+## Additional verified checks
+- Workflow 51579022926: import/export and invalid import rejection.
+- Workflow 51579390892: email request encoding and broken photo fallback.
+- Workflow 51579485202: simulated backend errors, invalid and duplicate records.
+- Workflow 51579628204: keyboard navigation, form labels and FAQ interaction.
+- Workflow 51579710376: valid online configuration fixture, result pending at documentation time.
+These checks do not certify WCAG compliance or actual production connectivity. No production changes during migration.
