@@ -13,3 +13,6 @@ Bijdrage is geen nettowinst: gas, verpakking indien niet inbegrepen, transport, 
 
 ## Catering — rekenvoorstel, geen definitief aanbod
 Basic als broodje, Classic als portie, Deluxe als speciaal; gemengd voorbeeld 1/3 elk. Minimum 350 euro per opdracht. Bij 50 gasten: Basic omzet 350, ingrediënten 137,50, bijdrage 212,50; Classic 350, 181, 169; Deluxe 397,50, 220,50, 177; gemengd 350, circa 179,67, 170,33. Bij 100 gasten: Basic 600, 275, 325; Classic 675, 362, 313; Deluxe 795, 441, 354; gemengd 700, circa 359,33, 340,67. Controleer porties, daadwerkelijke inkoop en overige kosten voor vrijgave. Geen onbeperkte consumptie. Database en publicatie blijven gepauzeerd.
+
+## Vrijgavecontrole 24 december 2026
+Eerdere gesprekken opnieuw gecontroleerd: consumentenprijzen komen overeen met eerdere voorstellen; expliciete afzonderlijke prijsgoedkeuring niet teruggevonden. Cateringprijzen, porties en minimum 350 euro blijven concept. Geen frisdrank. Bevestig actuele leverancierskosten en werkelijke spiesgewichten voordat portiegewichten worden gepubliceerd. Geen databasewijzigingen vóór afronding Dell-migratie.
