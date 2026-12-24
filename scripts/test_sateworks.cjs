@@ -91,6 +91,17 @@ assert.equal(await page.locator('h1').textContent(),'Saté op jouw feest.');
 assert.match(await page.locator('[data-price="menu.broodje"]').textContent(),/6,50/);
 assert.match(await page.locator('#estimate').textContent(),/350,00/);
 }
+assert.equal(await page.locator('html').getAttribute('lang'),'nl');
+assert.equal(await page.locator('h1').count(),1);
+assert.equal(await page.locator('#estimate').getAttribute('aria-live'),'polite');
+for(const field of await page.locator('#sateRequest input,#sateRequest select,#sateRequest textarea').all()){
+assert.ok(await field.evaluate(el=>el.labels?.length>0),'Formulierveld zonder label');
+}
+await page.locator('#guests').focus();await page.keyboard.press('Tab');
+assert.equal(await page.locator('#arrangement').evaluate(el=>el===document.activeElement),true);
+const question=page.locator('.sate-faq summary').first();await question.focus();await page.keyboard.press('Enter');
+assert.equal(await question.evaluate(el=>el.parentElement.open),true);
+await page.keyboard.press('Enter');assert.equal(await question.evaluate(el=>el.parentElement.open),false);
 assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
 console.log('PASS: Saté Works menu, calculator, validatie, preview en layout '+width+'px');
 }finally{await context.close();}}};
