@@ -1,0 +1,1 @@
+window.SATE_CONFIG=Object.freeze({menu:{broodje:650,portie:800,speciaal:950,extra:200},catering:{basic:600,classic:675,deluxe:795,gemengd:700},minimum:35000});
