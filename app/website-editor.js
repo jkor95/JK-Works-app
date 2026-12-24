@@ -73,5 +73,5 @@ async function open(){
 }
  window.addEventListener('message',receive);overlay.addEventListener('click',handleClick);frame.addEventListener('load',()=>{previewReady=false});
  }
- window.JKWebsiteEditor={open,normalizeContent};
+ function chooseWebsite(){const d=document.createElement('dialog');d.className='we-dialog';d.style.position='fixed';d.style.margin='auto';d.style.maxWidth='90vw';const heading=document.createElement('h2');heading.textContent='Websitebeheer';d.append(heading);for(const [label,action] of [['JK Works – website bewerken',()=>open()],['Saté Works – prijsconcept',()=>location.assign('/sateworks/editor.html')],['Annuleren',()=>{}]]){const b=document.createElement('button');b.type='button';b.className='we-btn';b.style.display='block';b.style.margin='12px';b.textContent=label;b.onclick=()=>{d.close();action();};d.append(b);}document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();}window.JKWebsiteEditor={open:chooseWebsite,normalizeContent};
 })();
