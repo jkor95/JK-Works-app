@@ -437,16 +437,18 @@ const JKCloud = (() => {
     await syncNow();
     return {removed,stores:allowed};
   }
-  async function getWebsiteContent(){
+  async function getWebsiteContent(site='main'){
+    if(!['main','sateworks'].includes(site)) throw new Error('Onbekende website.');
     if(!isSignedIn()) throw new Error('Niet ingelogd.');
-    const {data,error}=await client.from('app_records').select('data,updated_at').eq('user_id',user().id).eq('store','websitePublic').eq('record_id','main').maybeSingle();
+    const {data,error}=await client.from('app_records').select('data,updated_at').eq('user_id',user().id).eq('store','websitePublic').eq('record_id',site).maybeSingle();
     if(error) throw error;
     return data?.data||null;
   }
-  async function saveWebsiteContent(content){
+  async function saveWebsiteContent(content,site='main'){
+    if(!['main','sateworks'].includes(site)) throw new Error('Onbekende website.');
     if(!isSignedIn()) throw new Error('Niet ingelogd.');
     if(!navigator.onLine) throw new Error('Geen internetverbinding.');
-    const row={user_id:user().id,store:'websitePublic',record_id:'main',data:content,updated_at:new Date().toISOString()};
+    const row={user_id:user().id,store:'websitePublic',record_id:site,data:content,updated_at:new Date().toISOString()};
     const {error}=await client.from('app_records').upsert(row,{onConflict:'user_id,store,record_id'});
     if(error) throw error;
     return true;
