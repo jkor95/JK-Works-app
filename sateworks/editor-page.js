@@ -1,0 +1,1 @@
+"use strict";document.getElementById("openEditor").addEventListener("click",()=>window.SateWorksEditor.open());
