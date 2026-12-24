@@ -4,7 +4,7 @@ for(const width of [390,1280]){
 const context=await browser.newContext({viewport:{width,height:900}});try{
 const page=await context.newPage();const errors=[];const writes=[];let backendMode='empty';
 page.on('pageerror',e=>errors.push(e.message));
-await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(!['GET','HEAD'].includes(req.method())){writes.push(req.method());return route.abort();}if(u.origin===origin)return route.continue();if(u.hostname==='cdn.jsdelivr.net')return route.fulfill({contentType:'application/javascript',body:'window.supabase={createClient:()=>({from:()=>({select(){return this},eq(){return this},limit:async()=>('+JSON.stringify(backendMode==='error'?{data:null,error:{message:'offline'}}:backendMode==='invalid'?{data:[{data:{menu:{}}}],error:null}:backendMode==='duplicate'?{data:[{},{}],error:null}:{data:[],error:null})+')})})};'});return route.fulfill({status:200,body:''});});
+await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(!['GET','HEAD'].includes(req.method())){writes.push(req.method());return route.abort();}if(u.origin===origin)return route.continue();if(u.hostname==='cdn.jsdelivr.net')return route.fulfill({contentType:'application/javascript',body:'window.supabase={createClient:()=>({from:()=>({select(){return this},eq(){return this},limit:async()=>('+JSON.stringify(backendMode==='valid'?{data:[{data:{menu:{broodje:825,portie:800,speciaal:950,extra:200},catering:{basic:900,classic:675,deluxe:795,gemengd:700},minimum:35000,text:{headline:'Online test',intro:'Intro',menuTitle:'Menu',cateringTitle:'Catering',requestTitle:'Aanvraag'},heroImage:''}}],error:null}:backendMode==='error'?{data:null,error:{message:'offline'}}:backendMode==='invalid'?{data:[{data:{menu:{}}}],error:null}:backendMode==='duplicate'?{data:[{},{}],error:null}:{data:[],error:null})+')})})};'});return route.fulfill({status:200,body:''});});
 await page.goto(origin+'/sateworks/');
 assert.equal(await page.locator('h1').textContent(),'Saté op jouw feest.');
 assert.match(await page.locator('#estimate').textContent(),/350,00/);
@@ -91,6 +91,10 @@ assert.equal(await page.locator('h1').textContent(),'Saté op jouw feest.');
 assert.match(await page.locator('[data-price="menu.broodje"]').textContent(),/6,50/);
 assert.match(await page.locator('#estimate').textContent(),/350,00/);
 }
+backendMode='valid';await page.goto(origin+'/sateworks/');
+await page.waitForFunction(()=>document.querySelector('h1').textContent==='Online test');
+assert.match(await page.locator('[data-price="menu.broodje"]').textContent(),/8,25/);
+assert.match(await page.locator('#estimate').textContent(),/450,00/);
 assert.equal(await page.locator('html').getAttribute('lang'),'nl');
 assert.equal(await page.locator('h1').count(),1);
 assert.equal(await page.locator('#estimate').getAttribute('aria-live'),'polite');
